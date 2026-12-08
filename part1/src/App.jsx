@@ -8,8 +8,6 @@ const Button = (props) => {
   )
 }
 
-
-
 const App = () => {
   // save clicks of each button to its own state
   const [good, setGood] = useState(0)
@@ -28,6 +26,10 @@ const App = () => {
     setBad(bad+1)
   }
 
+  const total = good + neutral + bad
+  const avg = total > 0 ? (good * 1 + neutral * 0 + bad * -1) / total : 0
+  const positive = total > 0 ? good / total * 100 : 0
+
   return (
     <>
       <div>
@@ -45,6 +47,9 @@ const App = () => {
         <p>good {good}</p>
         <p>neutral {neutral}</p>
         <p>bad {bad}</p>
+        <p>Total {total}</p>
+        <p>average {avg}</p>
+        <p>positive {positive} %</p>
       </div>
     </>
     
