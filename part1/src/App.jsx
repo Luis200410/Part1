@@ -11,22 +11,20 @@ const Button = (props) => {
 const Statistics = ({good, neutral, bad}) => {
 
   const total = good + neutral + bad
-  const avg = total > 0 ? (good * 1 + neutral * 0 + bad * -1) / total : 0
-  const positive = total > 0 ? (good / total) * 100 : 0
+  if (total === 0){
+    return <p>No feedback given</p>
+  }
+  const avg = (good * 1 + neutral * 0 + bad * -1) / total 
+  const positive = (good / total) * 100 
   return (
-    <>
-      <div>
-          <h1>Statistics</h1>
-      </div>
-      <div>
-        <p>good {good}</p>
-        <p>neutral {neutral}</p>
-        <p>bad {bad}</p>
-        <p>Total {total}</p>
-        <p>average {avg}</p>
-        <p>positive {positive} %</p>
-      </div>
-    </>
+    <div>
+      <p>good {good}</p>
+      <p>neutral {neutral}</p>
+      <p>bad {bad}</p>
+      <p>Total {total}</p>
+      <p>average {avg}</p>
+      <p>positive {positive} %</p>
+    </div>
   )
 }
 
@@ -59,6 +57,9 @@ const App = () => {
         <Button name="good" onClick={handleGoodClicks}/>
         <Button name="neutral" onClick={handleNeutralClicks}/>
         <Button name="bad" onClick={handleBadClicks}/>
+      </div>
+       <div>
+          <h1>Statistics</h1>
       </div>
       <Statistics good={good} neutral={neutral} bad={bad} />
     </>
