@@ -23,19 +23,31 @@ const App = () => {
 const [votes, setVotes] = useState(new Array(anecdotes.length).fill(0))
 
 function handleVote() {
-  const votesCopy = {...votes}
+  const votesCopy = [...votes]
   votesCopy[selected] += 1
   setVotes(votesCopy)
 }
 
+const maxVoted = Math.max(...votes)
+const maxIndex = votes.indexOf(maxVoted)
+console.log({ votes, maxVoted, maxIndex })
+
+
   return (
     <>
       <div>
-        {anecdotes[selected]}
+        <h1>Anecdote of the day</h1>
+        <p>{anecdotes[selected]}</p>
+        <p>Has {votes[selected]} Votes</p>
       </div>
       <div>
         <button onClick={handleRandom} >Next</button>
-          <button onClick={handleVote}>Vote</button>
+        <button onClick={handleVote}>Vote</button>
+      </div>
+      <div>
+        <h1>Anecdote with most votes</h1>
+        <p>{anecdotes[maxIndex]}</p>
+        <p>Has {maxVoted} votes</p>
       </div>
     </>
    
